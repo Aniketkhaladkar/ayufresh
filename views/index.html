@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayufresh — Botanical Oral Care | 100% Natural Ayurvedic</title>
+<meta name="description" content="Ayufresh Botanical Oral Care — a natural herbal mouth protector with Clove, Neem & Custard Apple Leaf. 100% Organic, Made in Pune.">
+<link rel="stylesheet" href="/css/styles.css">
+<style>
+/* ── Hero ── */
+.hero {
+  min-height: 100vh; position: relative; overflow: hidden;
+  background: linear-gradient(160deg, var(--bark) 0%, var(--walnut) 40%, var(--bark-light) 100%);
+  display: flex; align-items: center;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 65% 35%, rgba(229,214,196,0.12) 0%, transparent 55%),
+              radial-gradient(circle at 25% 80%, rgba(196,165,90,0.06) 0%, transparent 45%);
+}
+.hero-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-content {
+  max-width: 1260px; margin: 0 auto; padding: 130px 48px 90px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  position: relative; z-index: 2;
+}
+.hero-text { animation: slideRight 1s ease-out 0.3s both; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(229,214,196,0.12); border: 1px solid rgba(229,214,196,0.2);
+  padding: 8px 22px; border-radius: var(--r-full); margin-bottom: 28px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--sand);
+}
+.hero-badge span { display: inline-block; animation: pulse 2.5s ease infinite; }
+.hero h1 {
+  font-size: clamp(2.6rem, 5vw, 4.4rem); color: var(--sand-light);
+  margin-bottom: 22px; font-weight: 700;
+}
+.hero h1 em {
+  font-style: italic; 
+  background: linear-gradient(135deg, var(--gold-light), var(--sand));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-text > p {
+  font-size: 1.1rem; color: rgba(229,214,196,0.6); max-width: 470px;
+  margin-bottom: 38px; line-height: 1.85;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-visual { animation: slideLeft 1s ease-out 0.5s both; position: relative; }
+.hero-product-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+.hero-glow {
+  position: absolute; width: 360px; height: 360px;
+  background: radial-gradient(circle, rgba(229,214,196,0.18) 0%, transparent 65%);
+  border-radius: 50%; filter: blur(50px); animation: pulse 5s ease infinite;
+}
+.hero-ring {
+  position: absolute; width: 330px; height: 330px;
+  border: 1.5px solid rgba(229,214,196,0.1); border-radius: 50%;
+  animation: spinSlow 25s linear infinite;
+}
+.hero-ring::before {
+  content: ''; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px;
+  background: var(--sand); border-radius: 50%;
+}
+.hero-ring-2 {
+  position: absolute; width: 380px; height: 380px;
+  border: 1px dashed rgba(229,214,196,0.06); border-radius: 50%;
+  animation: spinSlow 40s linear infinite reverse;
+}
+.hero-product-img {
+  width: 270px; height: auto; object-fit: contain;
+  filter: drop-shadow(0 25px 60px rgba(0,0,0,0.35));
+  animation: floatSlow 7s ease-in-out infinite;
+  position: relative; z-index: 2; border-radius: var(--r-md);
+}
+.hero-stats {
+  display: flex; gap: 44px; margin-top: 52px;
+  animation: fadeUp 1s ease-out 0.9s both;
+}
+.hero-stat-number {
+  font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700;
+  color: var(--sand); display: block;
+}
+.hero-stat-label { font-size: 0.75rem; color: rgba(229,214,196,0.4); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ── Scroll Indicator ── */
+.scroll-indicator {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: rgba(229,214,196,0.35); z-index: 2; animation: fadeIn 1s ease 1.5s both;
+}
+.scroll-indicator span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.18em; }
+.scroll-mouse {
+  width: 22px; height: 36px; border: 2px solid rgba(229,214,196,0.2);
+  border-radius: 11px; position: relative;
+}
+.scroll-mouse::before {
+  content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+  width: 3px; height: 7px; background: var(--sand); border-radius: 3px;
+  animation: scrollDot 2s ease infinite;
+}
+@keyframes scrollDot {
+  0%,100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(14px); opacity: 0; }
+}
+
+/* ── Marquee ── */
+.marquee { background: var(--bark); padding: 16px 0; overflow: hidden; }
+.marquee-track { display: flex; gap: 56px; animation: marquee 28s linear infinite; width: max-content; }
+.marquee-item {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgb(17, 15, 15); white-space: nowrap; display: flex; align-items: center; gap: 14px;
+}
+.marquee-item::before { content: '✦'; color: var(--sand-dark); font-size: 0.55rem; }
+
+/* ── Benefits ── */
+.benefits { background:rgba(121, 216, 153, 0.842); padding: 110px 48px; }
+.benefits-inner { max-width: 1260px; margin: 0 auto; }
+.benefits-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px;
+}
+.benefit-card {
+  background: var(--cream); border-radius: var(--r-lg); padding: 40px 28px;
+  border: 1px solid rgba(229,214,196,0.4); transition: var(--ease); position: relative; overflow: hidden;
+}
+.benefit-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--sand), var(--gold-light));
+  transform: scaleX(0); transition: transform 0.4s ease; transform-origin: left;
+}
+.benefit-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.benefit-card:hover::before { transform: scaleX(1); }
+.benefit-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--sand-light), var(--sand));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 20px;
+}
+.benefit-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.benefit-card p { font-size: 0.92rem; color: var(--text-light); line-height: 1.75; }
+
+/* ── Ingredients ── */
+.ingredients { background: var(--ivory); padding: 110px 48px; position: relative; overflow: hidden; }
+.ingredients::before {
+  content: ''; position: absolute; top: -80px; right: -80px; width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(229,214,196,0.3) 0%, transparent 70%); border-radius: 50%;
+}
+.ingredients-inner { max-width: 1260px; margin: 0 auto; position: relative; z-index: 1; }
+.ingredients-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; margin-top: 60px;
+}
+.ingredient-card {
+  background: var(--white); border-radius: var(--r-lg); padding: 34px 22px;
+  text-align: center; border: 1px solid rgba(229,214,196,0.35); transition: var(--ease);
+}
+.ingredient-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-md); }
+.ingredient-emoji { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+.ingredient-card h4 { font-size: 1.05rem; margin-bottom: 4px; }
+.ingredient-card .latin { font-style: italic; font-size: 0.8rem; color: var(--bark-mid); margin-bottom: 10px; }
+.ingredient-card p { font-size: 0.86rem; color: var(--text-light); line-height: 1.65; }
+
+/* ── How to Use ── */
+.howto { background: var(--bark); padding: 110px 48px; position: relative; overflow: hidden; }
+.howto::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 75% 25%, rgba(229,214,196,0.06) 0%, transparent 50%);
+}
+.howto-inner { max-width: 1260px; margin: 0 auto; position: relative; z-index: 1; }
+.howto .section-label { color: var(--sand-dark); }
+.howto .section-label::before { background: var(--sand-dark); }
+.howto .section-title { color: var(--sand-light); }
+.howto .section-subtitle { color: rgba(229,214,196,0.45); }
+.howto-steps { display: flex; gap: 36px; margin-top: 60px; flex-wrap: wrap; justify-content: center; }
+.howto-step {
+  flex: 1; min-width: 250px; max-width: 340px; text-align: center; padding: 44px 28px;
+  background: rgba(229,214,196,0.04); border: 1px solid rgba(229,214,196,0.08);
+  border-radius: var(--r-lg); transition: var(--ease); position: relative;
+}
+.howto-step:hover { background: rgba(229,214,196,0.08); transform: translateY(-6px); }
+.step-num {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--sand), var(--gold-light));
+  color: var(--bark); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+}
+.howto-step h3 { color: var(--sand-light); font-size: 1.15rem; margin-bottom: 10px; }
+.howto-step p { color: rgba(229,214,196,0.55); font-size: 0.92rem; line-height: 1.75; }
+.step-arrow { position: absolute; top: 50%; right: -26px; color: var(--sand-dark); font-size: 1.3rem; opacity: 0.25; }
+
+/* ── Testimonials ── */
+.testimonials { background: var(--cream); padding: 110px 48px; }
+.testimonials-inner { max-width: 1260px; margin: 0 auto; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; }
+.testimonial-card {
+  background: var(--white); border-radius: var(--r-lg); padding: 36px;
+  border: 1px solid rgba(229,214,196,0.35); transition: var(--ease);
+}
+.testimonial-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.t-stars { color: var(--gold); font-size: 0.95rem; margin-bottom: 16px; letter-spacing: 3px; }
+.testimonial-card blockquote {
+  font-size: 0.94rem; line-height: 1.8; font-style: italic; color: var(--text-body); margin-bottom: 22px;
+}
+.t-author { display: flex; align-items: center; gap: 12px; }
+.t-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--sand), var(--gold-light));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--bark); font-weight: 700; font-size: 0.95rem;
+}
+.t-name { font-weight: 600; font-size: 0.88rem; color: var(--bark); }
+.t-loc { font-size: 0.78rem; color: var(--text-light); }
+
+/* ── CTA Banner ── */
+.cta-banner {
+  background: linear-gradient(135deg, var(--sand), var(--sand-dark));
+  padding: 80px 48px; text-align: center; position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.15) 0%, transparent 50%);
+}
+.cta-banner h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); color: var(--bark); margin-bottom: 14px; position: relative; z-index: 1; }
+.cta-banner p { color: var(--bark-light); font-size: 1.05rem; margin-bottom: 32px; position: relative; z-index: 1; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero-text > p { margin: 0 auto 38px; }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-visual { order: -1; }
+}
+@media (max-width: 768px) {
+  .hero-content { padding: 120px 24px 70px; }
+  .hero-product-img { width: 200px; }
+  .hero-glow { width: 260px; height: 260px; }
+  .hero-ring { width: 240px; height: 240px; }
+  .hero-ring-2 { width: 280px; height: 280px; }
+  .benefits, .ingredients, .howto, .testimonials { padding: 70px 24px; }
+  .benefits-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  .step-arrow { display: none; }
+  .cta-banner { padding: 60px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <a href="/" class="nav-logo"><img src="/images/ayufresh_logo.png" alt="Ayufresh"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/order" class="nav-cta">Order Now</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/" onclick="closeMobile()">Home</a>
+  <a href="/about" onclick="closeMobile()">About</a>
+  <a href="/contact" onclick="closeMobile()">Contact</a>
+  <a href="/order" onclick="closeMobile()">Order Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge"><span>🌿</span> 100% Natural & Ayurvedic</div>
+      <h1>Ancient Wisdom for <em>Modern Oral Care</em></h1>
+      <p>Ayufresh Botanical Oral Care harnesses traditional Ayurvedic ingredients — Clove, Neem & Custard Apple Leaf — for naturally healthy gums and lasting freshness.</p>
+      <div class="hero-actions">
+        <a href="/order" class="btn-primary"><span>Order Now — ₹249</span></a>
+        <a href="#benefits" class="btn-secondary">Explore Benefits</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="hero-stat-number">100%</span><span class="hero-stat-label">Organic</span></div>
+        <div><span class="hero-stat-number">100ml</span><span class="hero-stat-label">Per Bottle</span></div>
+        <div><span class="hero-stat-number">6+</span><span class="hero-stat-label">Herbal Extracts</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-product-wrap">
+        <div class="hero-glow"></div>
+        <div class="hero-ring"></div>
+        <div class="hero-ring-2"></div>
+        <img class="hero-product-img" src="/images/ayufresh_product_2.jpeg" alt="Ayufresh Botanical Oral Care">
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><div class="scroll-mouse"></div><span>Scroll to explore</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">Natural Ingredients</div><div class="marquee-item">Ayurvedic Formula</div>
+    <div class="marquee-item">Made in Pune, India</div><div class="marquee-item">No Chemicals</div>
+    <div class="marquee-item">Fresh Breath</div><div class="marquee-item">Healthy Gums</div>
+    <div class="marquee-item">Anti-Bacterial</div><div class="marquee-item">Tooth Pain Relief</div>
+    <div class="marquee-item">Natural Ingredients</div><div class="marquee-item">Ayurvedic Formula</div>
+    <div class="marquee-item">Made in Pune, India</div><div class="marquee-item">No Chemicals</div>
+    <div class="marquee-item">Fresh Breath</div><div class="marquee-item">Healthy Gums</div>
+    <div class="marquee-item">Anti-Bacterial</div><div class="marquee-item">Tooth Pain Relief</div>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="benefits-inner">
+    <div class="section-label">Why Ayufresh</div>
+    <h2 class="section-title reveal">Nature's Answer to<br>Oral Health</h2>
+    <p class="section-subtitle reveal">Each drop combines centuries of Ayurvedic knowledge with carefully sourced botanical extracts.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal"><div class="benefit-icon">🦷</div><h3>Numbs Toothache</h3><p>Clove extract naturally numbs toothache pain and reduces swelling and inflammation in the gums.</p></div>
+      <div class="benefit-card reveal"><div class="benefit-icon">🩸</div><h3>Strengthens Gums</h3><p>Reduces bleeding gums and strengthens gum tissue with natural rock salt and alum.</p></div>
+      <div class="benefit-card reveal"><div class="benefit-icon">🛡️</div><h3>Prevents Decay</h3><p>Prevents tooth decay and cavity formation with powerful anti-bacterial Neem leaf extract.</p></div>
+      <div class="benefit-card reveal"><div class="benefit-icon">🌿</div><h3>Anti-Inflammatory</h3><p>Anti-inflammatory and astringent properties that soothe irritated gums and oral tissues.</p></div>
+      <div class="benefit-card reveal"><div class="benefit-icon">💨</div><h3>Fresh Breath</h3><p>Eliminates odor-causing bacteria for lasting freshness. Reduces plaque and gum inflammation.</p></div>
+      <div class="benefit-card reveal"><div class="benefit-icon">✨</div><h3>Daily Protection</h3><p>Regular use ensures fresh breath, healthy gums, bacteria control and a cleaner mouth daily.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients">
+  <div class="ingredients-inner">
+    <div class="section-label">Pure Ingredients</div>
+    <h2 class="section-title reveal">Crafted by Nature,<br>Backed by Ayurveda</h2>
+    <p class="section-subtitle reveal">Every ingredient is purposefully chosen for its proven oral health benefits.</p>
+    <div class="ingredients-grid">
+      <div class="ingredient-card reveal"><span class="ingredient-emoji">🌺</span><h4>Clove Extract</h4><p class="latin">Syzygium aromaticum</p><p>Natural analgesic that numbs pain and fights bacteria.</p></div>
+      <div class="ingredient-card reveal"><span class="ingredient-emoji">🌿</span><h4>Neem Leaf</h4><p class="latin">Azadirachta indica</p><p>Ultimate anti-bacterial herb for Indian oral care.</p></div>
+      <div class="ingredient-card reveal"><span class="ingredient-emoji">🍃</span><h4>Custard Apple Leaf</h4><p class="latin">Annona squamosa</p><p>Antioxidants that soothe and heal gum tissue.</p></div>
+      <div class="ingredient-card reveal"><span class="ingredient-emoji">💎</span><h4>Potassium Alum</h4><p class="latin">Aluminum Sulfate</p><p>Natural astringent that tightens and purifies gums.</p></div>
+      <div class="ingredient-card reveal"><span class="ingredient-emoji">🧂</span><h4>Rock Salt</h4><p class="latin">Sendha Namak</p><p>Mineral-rich salt that cleanses and remineralizes.</p></div>
+      <div class="ingredient-card reveal"><span class="ingredient-emoji">💧</span><h4>Purified Water</h4><p class="latin">Aqua Purificata</p><p>Ultra-pure base for effective ingredient delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="howto">
+  <div class="howto-inner">
+    <div class="section-label">How to Use</div>
+    <h2 class="section-title reveal">Simple. Natural.<br>Effective.</h2>
+    <p class="section-subtitle reveal">Just 30 seconds for a noticeably fresher, healthier mouth.</p>
+    <div class="howto-steps">
+      <div class="howto-step reveal"><div class="step-num">1</div><h3>Take a Sip</h3><p>Take one sip of Ayufresh and rinse in your mouth for 30 seconds to feel results.</p><span class="step-arrow">→</span></div>
+      <div class="howto-step reveal"><div class="step-num">2</div><h3>Rinse Thoroughly</h3><p>Spit out and rinse your mouth thoroughly with normal water afterward.</p><span class="step-arrow">→</span></div>
+      <div class="howto-step reveal"><div class="step-num">3</div><h3>Enjoy Freshness</h3><p>Use regularly for lasting fresh breath, healthy gums and a cleaner mouth every day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-label">Customer Love</div>
+    <h2 class="section-title reveal">What People Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <blockquote>"My gum bleeding stopped within a week. The clove taste is authentic and refreshing. Best natural mouthwash!"</blockquote>
+        <div class="t-author"><div class="t-avatar">R</div><div><div class="t-name">Rajesh Patil</div><div class="t-loc">Pune, Maharashtra</div></div></div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <blockquote>"Terrible toothache gone almost immediately. Now Ayufresh is part of my daily routine. Highly recommend!"</blockquote>
+        <div class="t-author"><div class="t-avatar">S</div><div><div class="t-name">Sneha Deshmukh</div><div class="t-loc">Mumbai, Maharashtra</div></div></div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <blockquote>"Love that it's 100% natural. My whole family uses it. Freshness lasts much longer than chemical mouthwashes."</blockquote>
+        <div class="t-author"><div class="t-avatar">A</div><div><div class="t-name">Amit Sharma</div><div class="t-loc">Delhi, India</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2 class="reveal">Ready to Switch to Natural?</h2>
+  <p class="reveal">Join thousands who trust Ayurvedic oral care for their family.</p>
+  <a href="/order" class="btn-primary reveal"><span>Order Ayufresh — ₹249</span></a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><img src="/images/ayufresh_logo.png" alt="Ayufresh"><p>Ayufresh Botanical Oral Care — natural herbal mouth protector with traditional Ayurvedic ingredients. Made in Pune, Maharashtra.</p></div>
+    <div class="footer-col"><h4>Pages</h4><a href="/">Home</a><a href="/about">About Us</a><a href="/contact">Contact</a><a href="/order">Order</a></div>
+    <div class="footer-col"><h4>Product</h4><a href="/#benefits">Benefits</a><a href="/#benefits">Ingredients</a><a href="/#benefits">How to Use</a></div>
+    <div class="footer-col"><h4>Connect</h4><a href="#">Instagram</a><a href="#">WhatsApp</a><a href="#">Facebook</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 Ayufresh. All rights reserved. Pune, Maharashtra, India.</div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script>
+  createLeafParticles('heroParticles', 12);
+  staggerChildren('.benefits-grid .benefit-card');
+  staggerChildren('.ingredients-grid .ingredient-card');
+  staggerChildren('.testimonials-grid .testimonial-card');
+</script>
+</body>
+</html>

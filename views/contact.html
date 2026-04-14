@@ -30,7 +30,7 @@
   display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
 }
 .c-detail h4 { font-size: 0.95rem; margin-bottom: 4px; }
-.c-detail p { font-size: 0.9rem; color: var(--text-light); }
+.c-detail p { font-size: 0.9rem; color: var(--bark); }
 
 .contact-form-card {
   background: var(--white); border-radius: var(--r-xl); padding: 48px;
@@ -66,13 +66,13 @@
   <a href="/" class="nav-logo"><img src="/images/ayufresh_logo.png" alt="Ayufresh"></a>
   <div class="nav-links">
     <a href="/">Home</a><a href="/about">About</a><a href="/contact">Contact</a>
-    <a href="/order" class="nav-cta">Order Now</a>
+    <a href="/order" style="color: rgb(255, 255, 255)" class="nav-cta">Order Now</a>
   </div>
   <div class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
   <a href="/" onclick="closeMobile()">Home</a><a href="/about" onclick="closeMobile()">About</a>
-  <a href="/contact" onclick="closeMobile()">Contact</a><a href="/order" onclick="closeMobile()">Order Now</a>
+  <a href="/contact" onclick="closeMobile()">Contact</a><a href="/order" style="color: rgb(255, 255, 255)"onclick="closeMobile()">Order Now</a>
 </div>
 
 <section class="contact-hero">

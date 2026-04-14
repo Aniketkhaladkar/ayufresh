@@ -43,7 +43,7 @@
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
 }
 .hero-text > p {
-  font-size: 1.1rem; color: rgba(229,214,196,0.6); max-width: 470px;
+  font-size: 1.1rem; color: rgb(255, 255, 255); max-width: 470px;
   margin-bottom: 38px; line-height: 1.85;
 }
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
@@ -82,7 +82,7 @@
   font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700;
   color: var(--sand); display: block;
 }
-.hero-stat-label { font-size: 0.75rem; color: rgba(229,214,196,0.4); text-transform: uppercase; letter-spacing: 0.1em; }
+.hero-stat-label { font-size: 0.75rem; color: rgb(255, 255, 255); text-transform: uppercase; letter-spacing: 0.1em; }
 
 /* ── Scroll Indicator ── */
 .scroll-indicator {
@@ -110,23 +110,23 @@
 .marquee-track { display: flex; gap: 56px; animation: marquee 28s linear infinite; width: max-content; }
 .marquee-item {
   font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-  color: rgb(17, 15, 15); white-space: nowrap; display: flex; align-items: center; gap: 14px;
+  color: rgb(255, 255, 255); white-space: nowrap; display: flex; align-items: center; gap: 14px;
 }
 .marquee-item::before { content: '✦'; color: var(--sand-dark); font-size: 0.55rem; }
 
 /* ── Benefits ── */
-.benefits { background:rgba(121, 216, 153, 0.842); padding: 110px 48px; }
+.benefits { background: var(--cream); padding: 110px 48px; }
 .benefits-inner { max-width: 1260px; margin: 0 auto; }
 .benefits-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px;
 }
 .benefit-card {
-  background: var(--cream); border-radius: var(--r-lg); padding: 40px 28px;
+  background: var(--bark); border-radius: var(--r-lg); padding: 40px 28px;
   border: 1px solid rgba(229,214,196,0.4); transition: var(--ease); position: relative; overflow: hidden;
 }
 .benefit-card::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--sand), var(--gold-light));
+  background: linear-gradient(90deg, var(--white), var(--gold-light));
   transform: scaleX(0); transition: transform 0.4s ease; transform-origin: left;
 }
 .benefit-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
@@ -138,7 +138,7 @@
   font-size: 1.4rem; margin-bottom: 20px;
 }
 .benefit-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
-.benefit-card p { font-size: 0.92rem; color: var(--text-light); line-height: 1.75; }
+.benefit-card p { font-size: 0.92rem; color: var(--white); line-height: 1.75; }
 
 /* ── Ingredients ── */
 .ingredients { background: var(--ivory); padding: 110px 48px; position: relative; overflow: hidden; }
@@ -156,9 +156,9 @@
 }
 .ingredient-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-md); }
 .ingredient-emoji { font-size: 2.4rem; margin-bottom: 14px; display: block; }
-.ingredient-card h4 { font-size: 1.05rem; margin-bottom: 4px; }
+.ingredient-card h4 { font-size: 1.05rem;margin-top: 15px; margin-bottom: 4px; }
 .ingredient-card .latin { font-style: italic; font-size: 0.8rem; color: var(--bark-mid); margin-bottom: 10px; }
-.ingredient-card p { font-size: 0.86rem; color: var(--text-light); line-height: 1.65; }
+.ingredient-card p { font-size: 0.86rem; color: var(--bark); line-height: 1.65; }
 
 /* ── How to Use ── */
 .howto { background: var(--bark); padding: 110px 48px; position: relative; overflow: hidden; }
@@ -170,7 +170,7 @@
 .howto .section-label { color: var(--sand-dark); }
 .howto .section-label::before { background: var(--sand-dark); }
 .howto .section-title { color: var(--sand-light); }
-.howto .section-subtitle { color: rgba(229,214,196,0.45); }
+.howto .section-subtitle { color: rgb(255, 255, 255); }
 .howto-steps { display: flex; gap: 36px; margin-top: 60px; flex-wrap: wrap; justify-content: center; }
 .howto-step {
   flex: 1; min-width: 250px; max-width: 340px; text-align: center; padding: 44px 28px;
@@ -185,7 +185,7 @@
   display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
 }
 .howto-step h3 { color: var(--sand-light); font-size: 1.15rem; margin-bottom: 10px; }
-.howto-step p { color: rgba(229,214,196,0.55); font-size: 0.92rem; line-height: 1.75; }
+.howto-step p { color: rgb(255, 255, 255); font-size: 0.92rem; line-height: 1.75; }
 .step-arrow { position: absolute; top: 50%; right: -26px; color: var(--sand-dark); font-size: 1.3rem; opacity: 0.25; }
 
 /* ── Testimonials ── */
@@ -248,12 +248,12 @@
 
 <!-- NAV -->
 <nav class="navbar" id="navbar">
-  <a href="/" class="nav-logo"><img src="/images/ayufresh_logo.png" alt="Ayufresh"></a>
+  <a href="/" class="nav-logo"><img src="/images/ayufresh_logo.png" alt="Ayufresh" ;"></a>
   <div class="nav-links">
     <a href="/">Home</a>
     <a href="/about">About</a>
     <a href="/contact">Contact</a>
-    <a href="/order" class="nav-cta">Order Now</a>
+    <a href="/order" class="nav-cta" style="color: rgb(255, 255, 255);">Order Now</a>
   </div>
   <div class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
 </nav>
@@ -291,7 +291,7 @@
       </div>
     </div>
   </div>
-  <div class="scroll-indicator"><div class="scroll-mouse"></div><span>Scroll to explore</span></div>
+  
 </section>
 
 <!-- MARQUEE -->
@@ -332,12 +332,12 @@
     <h2 class="section-title reveal">Crafted by Nature,<br>Backed by Ayurveda</h2>
     <p class="section-subtitle reveal">Every ingredient is purposefully chosen for its proven oral health benefits.</p>
     <div class="ingredients-grid">
-      <div class="ingredient-card reveal"><span class="ingredient-emoji">🌺</span><h4>Clove Extract</h4><p class="latin">Syzygium aromaticum</p><p>Natural analgesic that numbs pain and fights bacteria.</p></div>
-      <div class="ingredient-card reveal"><span class="ingredient-emoji">🌿</span><h4>Neem Leaf</h4><p class="latin">Azadirachta indica</p><p>Ultimate anti-bacterial herb for Indian oral care.</p></div>
-      <div class="ingredient-card reveal"><span class="ingredient-emoji">🍃</span><h4>Custard Apple Leaf</h4><p class="latin">Annona squamosa</p><p>Antioxidants that soothe and heal gum tissue.</p></div>
-      <div class="ingredient-card reveal"><span class="ingredient-emoji">💎</span><h4>Potassium Alum</h4><p class="latin">Aluminum Sulfate</p><p>Natural astringent that tightens and purifies gums.</p></div>
-      <div class="ingredient-card reveal"><span class="ingredient-emoji">🧂</span><h4>Rock Salt</h4><p class="latin">Sendha Namak</p><p>Mineral-rich salt that cleanses and remineralizes.</p></div>
-      <div class="ingredient-card reveal"><span class="ingredient-emoji">💧</span><h4>Purified Water</h4><p class="latin">Aqua Purificata</p><p>Ultra-pure base for effective ingredient delivery.</p></div>
+      <div class="ingredient-card reveal"><div class="ingredient-img-wrap"> <img src="https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Cloves.JPG&width=500"alt="Clove extract"></div><h4>Clove Extract</h4><p class="latin">Syzygium aromaticum</p><p>Natural analgesic that numbs pain and fights bacteria.</p></div>
+      <div class="ingredient-card reveal"><div class="ingredient-img-wrap"> <img src="https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Neem_leaves.JPG&width=500"alt="Neem Leaft"></div><h4>Neem Leaf</h4><p class="latin">Azadirachta indica</p><p>Ultimate anti-bacterial herb for Indian oral care.</p></div>
+      <div class="ingredient-card reveal"><div class="ingredient-img-wrap"> <img src="images/Custard Apple.jpg"alt="Custard Apple Leaf"></div><h4>Custard Apple Leaf</h4><p class="latin">Annona squamosa</p><p>Antioxidants that soothe and heal gum tissue.</p></div>
+      <div class="ingredient-card reveal"><div class="ingredient-img-wrap"> <img src="https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Potassium_alum_octahedral_crystal.jpg&width=500"alt="Potassium Alum"></div><h4>Potassium Alum</h4><p class="latin">Aluminum Sulfate</p><p>Natural astringent that tightens and purifies gums.</p></div>
+      <div class="ingredient-card reveal"><div class="ingredient-img-wrap"> <img src="images/Rock Salt.jpg"alt="Rock Salt"></div><h4>Rock Salt</h4><p class="latin">Sendha Namak</p><p>Mineral-rich salt that cleanses and remineralizes.</p></div>
+      <div class="ingredient-card reveal"><div class="ingredient-img-wrap"> <img src="images/water.jpg"alt="Purified Water"></div><h4>Purified Water</h4><p class="latin">Aqua Purificata</p><p>Ultra-pure base for effective ingredient delivery.</p></div>
     </div>
   </div>
 </section>

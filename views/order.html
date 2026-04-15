@@ -15,7 +15,7 @@
   background: radial-gradient(ellipse at 50% 40%, rgba(229,214,196,0.1) 0%, transparent 60%);
 }
 .order-hero h1 { color: var(--sand-light); font-size: clamp(2.5rem, 4vw, 3.8rem); margin-bottom: 16px; position: relative; z-index: 1; }
-.order-hero p { color: rgba(229,214,196,0.5); font-size: 1.1rem; max-width: 550px; margin: 0 auto; position: relative; z-index: 1; }
+.order-hero p { color: rgb(255, 255, 255); font-size: 1.1rem; max-width: 550px; margin: 0 auto; position: relative; z-index: 1; }
 
 .order-content {
   max-width: 1160px; margin: 0 auto; padding: 90px 48px;
@@ -127,7 +127,7 @@
   <a href="/" class="nav-logo"><img src="/images/ayufresh_logo.png" alt="Ayufresh"></a>
   <div class="nav-links">
     <a href="/">Home</a><a href="/about">About</a><a href="/contact">Contact</a>
-    <a href="/order" class="nav-cta">Order Now</a>
+    <a href="/order" class="nav-cta" style="color: #fff;">Order Now</a>
   </div>
   <div class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
 </nav>
@@ -153,14 +153,14 @@
     <div class="product-badges">
       <span class="p-badge">🌿 100% Organic</span>
       <span class="p-badge">🇮🇳 Made in India</span>
-      <span class="p-badge">🚚 Free Shipping</span>
+      <!-- <span class="p-badge">🚚 Free Shipping</span> -->
     </div>
   </div>
 
   <div class="order-form-card reveal-right">
     <h2>Place Your Order</h2>
     <p>Free shipping across India. Pay on delivery available.</p>
-    <div class="free-ship">🚚 FREE DELIVERY — All India Shipping Included</div>
+    <!-- <div class="free-ship">🚚 FREE DELIVERY — All India Shipping Included</div> -->
     <form id="orderForm">
       <div class="form-row">
         <div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="Your full name" required></div>
@@ -181,7 +181,7 @@
             <span class="qty-val" id="qtyVal">1</span>
             <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
           </div>
-          <div class="qty-total">Total: <strong>₹<span id="totalDisplay">249</span></strong></div>
+          <div class="price-breakdown"><div>Product Total: ₹<span id="productTotal">249</span></div><div>Delivery Charges: ₹70</div><div><strong>Total: ₹<span id="totalDisplay">319</span></strong></div></div>
         </div>
         <input type="hidden" name="quantity" id="qtyInput" value="1">
       </div>
@@ -212,15 +212,27 @@
 <script src="/js/main.js"></script>
 <script>
 const PRICE = 249;
+const DELIVERY = 70;
 let qty = 1;
 
 function changeQty(d) {
   qty = Math.max(1, Math.min(10, qty + d));
+
   document.getElementById('qtyVal').textContent = qty;
   document.getElementById('qtyInput').value = qty;
-  const total = (qty * PRICE).toLocaleString('en-IN');
-  document.getElementById('totalDisplay').textContent = total;
-  document.getElementById('btnTotal').textContent = total;
+
+  let productTotal;
+
+  if (qty === 2) {
+    productTotal = 399; // Offer applied
+  } else {
+    productTotal = qty * PRICE;
+  }
+
+  const finalTotal = productTotal + DELIVERY;
+
+  document.getElementById('totalDisplay').textContent = finalTotal.toLocaleString('en-IN');
+  document.getElementById('btnTotal').textContent = finalTotal.toLocaleString('en-IN');
 }
 
 function showToast(msg, isError = false) {

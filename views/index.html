@@ -148,7 +148,7 @@
 }
 .ingredients-inner { max-width: 1260px; margin: 0 auto; position: relative; z-index: 1; }
 .ingredients-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; margin-top: 60px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px;
 }
 .ingredient-card {
   background: var(--white); border-radius: var(--r-lg); padding: 34px 22px;
@@ -242,6 +242,72 @@
   .step-arrow { display: none; }
   .cta-banner { padding: 60px 24px; }
 }
+/* for ingredient section */
+@media (max-width: 768px) {
+  .ingredients-grid {
+    grid-template-columns: repeat(2, 1fr); /* tablet */
+  }
+}
+
+@media (max-width: 480px) {
+  .ingredients-grid {
+    grid-template-columns: 1fr; /* mobile */
+  }
+}
+
+/* offer css */
+.hero-offer {
+  margin-bottom: 18px;
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2e7d32;
+  background: #e8f5e9;
+  padding: 8px 16px;
+  border-radius: 25px;
+  letter-spacing: 0.05em;
+}
+.cta-offer {
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--bark);
+  background: rgba(255,255,255,0.4);
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+.btn-offer {
+  display: inline-block;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+
+  /* Highlight look */
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  color: #fff;
+
+  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.4);
+  transition: var(--ease);
+  animation: pulseOffer 1.5s infinite;
+}
+
+/* Hover effect */
+.btn-offer:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(255, 87, 34, 0.6);
+}
+
+/* Glow animation */
+@keyframes pulseOffer {
+  0% { box-shadow: 0 0 0 0 rgba(255, 87, 34, 0.6); }
+  70% { box-shadow: 0 0 0 12px rgba(255, 87, 34, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 87, 34, 0); }
+}
 </style>
 </head>
 <body>
@@ -273,6 +339,7 @@
       <h1>Ancient Wisdom for <em>Modern Oral Care</em></h1>
       <p>Ayufresh Botanical Oral Care harnesses traditional Ayurvedic ingredients — Clove, Neem & Custard Apple Leaf — for naturally healthy gums and lasting freshness.</p>
       <div class="hero-actions">
+        <a href="/order" class="btn-offer"> Buy 2 @ ₹399</a>
         <a href="/order" class="btn-primary"><span>Order Now — ₹249</span></a>
         <a href="#benefits" class="btn-secondary">Explore Benefits</a>
       </div>
@@ -385,6 +452,10 @@
 <section class="cta-banner">
   <h2 class="reveal">Ready to Switch to Natural?</h2>
   <p class="reveal">Join thousands who trust Ayurvedic oral care for their family.</p>
+  <a href="/order" class="btn-offer reveal">
+     Buy 2 @ ₹399
+  </a>
+
   <a href="/order" class="btn-primary reveal"><span>Order Ayufresh — ₹249</span></a>
 </section>
 
